@@ -17,6 +17,9 @@
 			"me.stoto.sleep_anywhere.client.SleepAnywhereClient"
 		]
 	},
+	"mixins": [
+		"sleep_anywhere.mixins.json"
+	],
 	"depends": {
 		"fabricloader": ">=0.20.1",
 		"minecraft": "~26.4.1",

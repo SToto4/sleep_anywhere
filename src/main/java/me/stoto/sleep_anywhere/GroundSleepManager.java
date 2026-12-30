@@ -1,9 +1,11 @@
 package me.stoto.sleep_anywhere;
 
+import net.fabricmc.fabric.api.entity.event.v1.EntitySleepEvents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.Pose;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
@@ -45,6 +47,7 @@ public final class GroundSleepManager {
 	/** Handles the key press: cancels an active session or tries to start one. */
 	public static void toggle(ServerPlayer player) {
 		if (SESSIONS.remove(player.getUUID()) != null) {
+			resetPose(player);
 			message(player, "cancelled");
 			return;
 		}
@@ -59,7 +62,14 @@ public final class GroundSleepManager {
 			return;
 		}
 
+		Player.BedSleepingProblem blocked = externalProblem(player);
+		if (blocked != null) {
+			sendBlocked(player, blocked);
+			return;
+		}
+
 		SESSIONS.put(player.getUUID(), new Session(player.position(), player.getHealth()));
+		player.setPose(Pose.SLEEPING);
 
 		int delay = SleepAnywhereConfig.get().groundSleepDelayTicks;
 		player.sendSystemMessage(Component.translatable("message.sleep_anywhere.falling_asleep", (delay + 19) / 20), true);
@@ -76,8 +86,13 @@ public final class GroundSleepManager {
 		while (it.hasNext()) {
 			Map.Entry<UUID, Session> entry = it.next();
 			ServerPlayer player = server.getPlayerList().getPlayer(entry.getKey());
-			if (player == null || !player.isAlive()) {
+			if (player == null) {
 				it.remove();
+				continue;
+			}
+			if (!player.isAlive()) {
+				it.remove();
+				resetPose(player);
 				continue;
 			}
 
@@ -85,6 +100,7 @@ public final class GroundSleepManager {
 			String interruption = interruption(player, session, config);
 			if (interruption != null) {
 				it.remove();
+				resetPose(player);
 				if (!interruption.isEmpty()) {
 					message(player, interruption);
 				}
@@ -93,8 +109,20 @@ public final class GroundSleepManager {
 
 			session.ticks++;
 			if (!session.asleep && session.ticks >= config.groundSleepDelayTicks) {
+				// Last check before the player actually falls asleep.
+				Player.BedSleepingProblem blocked = externalProblem(player);
+				if (blocked != null) {
+					it.remove();
+					resetPose(player);
+					sendBlocked(player, blocked);
+					continue;
+				}
 				session.asleep = true;
 				message(player, "asleep");
+			}
+
+			if (player.getPose() != Pose.SLEEPING) {
+				player.setPose(Pose.SLEEPING);
 			}
 		}
 
@@ -204,6 +232,7 @@ public final class GroundSleepManager {
 		for (Map.Entry<UUID, Session> entry : SESSIONS.entrySet()) {
 			ServerPlayer player = server.getPlayerList().getPlayer(entry.getKey());
 			if (player != null) {
+				resetPose(player);
 				message(player, "morning");
 			}
 		}
@@ -214,6 +243,25 @@ public final class GroundSleepManager {
 		commands.performPrefixedCommand(source, "time set day");
 		if (overworld.isRaining() || overworld.isThundering()) {
 			commands.performPrefixedCommand(source, "weather clear");
+		}
+	}
+
+	/**
+	 * Asks other mods (via Fabric API) whether the player may sleep at their position.
+	 * Returns the reason if sleeping is denied, otherwise null.
+	 */
+	private static Player.BedSleepingProblem externalProblem(ServerPlayer player) {
+		return EntitySleepEvents.ALLOW_SLEEPING.invoker().allowSleep(player, player.blockPosition());
+	}
+
+	private static void sendBlocked(ServerPlayer player, Player.BedSleepingProblem problem) {
+		Component reason = problem.message();
+		player.sendSystemMessage(reason != null ? reason : Component.translatable("message.sleep_anywhere.not_allowed"), true);
+	}
+
+	private static void resetPose(ServerPlayer player) {
+		if (player.getPose() == Pose.SLEEPING && !player.isSleeping()) {
+			player.setPose(Pose.STANDING);
 		}
 	}
 

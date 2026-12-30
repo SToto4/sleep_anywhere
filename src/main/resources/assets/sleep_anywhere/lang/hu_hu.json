@@ -9,6 +9,7 @@
   "message.sleep_anywhere.daytime": "Csak éjszaka vagy viharban lehet aludni.",
   "message.sleep_anywhere.wrong_dimension": "A földön alvás csak az Overworldben működik.",
   "message.sleep_anywhere.not_on_ground": "Szilárd talajon kell állnod, nem levegőben vagy folyadékban.",
+  "message.sleep_anywhere.not_allowed": "Itt most nem alhatsz.",
   "message.sleep_anywhere.monsters": "Most nem alhatsz, szörnyek vannak a közelben.",
   "message.sleep_anywhere.moved": "Megmozdultál, ezért felébredtél.",
   "message.sleep_anywhere.damaged": "Sérülést szenvedtél, ezért felébredtél."

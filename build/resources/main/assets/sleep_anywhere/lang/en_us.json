@@ -9,6 +9,7 @@
   "message.sleep_anywhere.daytime": "You can only sleep at night or during a thunderstorm.",
   "message.sleep_anywhere.wrong_dimension": "You can only sleep on the ground in the Overworld.",
   "message.sleep_anywhere.not_on_ground": "You need to stand on solid ground, not in the air or in liquid.",
+  "message.sleep_anywhere.not_allowed": "You cannot sleep here right now.",
   "message.sleep_anywhere.monsters": "You cannot sleep now, there are monsters nearby.",
   "message.sleep_anywhere.moved": "You moved and woke up.",
   "message.sleep_anywhere.damaged": "You were hurt and woke up."
