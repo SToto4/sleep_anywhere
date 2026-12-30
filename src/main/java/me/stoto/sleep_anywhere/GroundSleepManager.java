@@ -238,12 +238,35 @@ public final class GroundSleepManager {
 		}
 		SESSIONS.clear();
 
-		var commands = server.getCommands();
-		var source = server.createCommandSourceStack().withSuppressedOutput();
-		commands.performPrefixedCommand(source, "time set day");
+		skipToNextMorning(server, overworld, config);
+
 		if (overworld.isRaining() || overworld.isThundering()) {
-			commands.performPrefixedCommand(source, "weather clear");
+			var source = server.createCommandSourceStack().withSuppressedOutput();
+			server.getCommands().performPrefixedCommand(source, "weather clear");
 		}
+	}
+
+	/**
+	 * Moves the Overworld clock forward to the start of the next day. The time only ever increases,
+	 * so the day counter and moon phase stay consistent. Block entities are optionally simulated first.
+	 */
+	private static void skipToNextMorning(MinecraftServer server, ServerLevel overworld, SleepAnywhereConfig config) {
+		var defaultClock = overworld.dimensionType().defaultClock();
+		if (defaultClock.isEmpty()) {
+			SleepAnywhere.LOGGER.warn("The Overworld has no default world clock, cannot skip the night");
+			return;
+		}
+
+		var clock = defaultClock.get();
+		var clockManager = overworld.clockManager();
+
+		long dayTime = clockManager.getInstance(clock).totalTicks();		long ticksToMorning = 24000L - (dayTime % 24000L);
+
+		if (config.advanceTimeTicks) {
+			NightSimulator.simulate(server, overworld, (int) Math.min(ticksToMorning, config.maxSimulatedTicksPerSleep));
+		}
+
+		clockManager.addTicks(clock, (int) ticksToMorning);
 	}
 
 	/**

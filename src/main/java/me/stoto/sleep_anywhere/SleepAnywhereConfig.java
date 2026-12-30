@@ -21,6 +21,8 @@ public final class SleepAnywhereConfig {
 	public boolean requireAllPlayersSleeping = true;
 	public boolean checkMonsters = true;
 	public double monsterRadius = 8.0;
+	public boolean advanceTimeTicks = true;
+	public int maxSimulatedTicksPerSleep = 12000;
 
 	public static SleepAnywhereConfig get() {
 		return instance;
@@ -58,5 +60,6 @@ public final class SleepAnywhereConfig {
 			monsterRadius = 0.0;
 		}
 		monsterRadius = Math.min(monsterRadius, 64.0);
+		maxSimulatedTicksPerSleep = Math.max(0, Math.min(maxSimulatedTicksPerSleep, 24000));
 	}
 }

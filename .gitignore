@@ -1,0 +1,35 @@
+# Gradle
+.gradle/
+build/
+!gradle/wrapper/gradle-wrapper.jar
+
+# Build output and jars
+*.jar
+!gradle/wrapper/gradle-wrapper.jar
+*.class
+*.log
+
+# Loom / run directories
+run/
+.kiro/
+out/
+bin/
+
+# IDE
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.classpath
+.project
+.settings/
+
+# Misc text/scratch files
+*.txt
+!LICENSE.txt
+!CMakeLists.txt
+
+# OS
+.DS_Store
+Thumbs.db
