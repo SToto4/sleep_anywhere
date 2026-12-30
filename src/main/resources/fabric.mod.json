@@ -1,0 +1,26 @@
+{
+	"schemaVersion": 1,
+	"id": "sleep_anywhere",
+	"version": "${version}",
+	"name": "Sleep Anywhere",
+	"description": "Sleep on the ground anywhere at night with a hotkey. The night is skipped when every player in the Overworld is asleep.",
+	"authors": [
+		"stoto"
+	],
+	"license": "MIT",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"me.stoto.sleep_anywhere.SleepAnywhere"
+		],
+		"client": [
+			"me.stoto.sleep_anywhere.client.SleepAnywhereClient"
+		]
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.4.1",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}

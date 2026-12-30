@@ -1,0 +1,15 @@
+{
+  "key.category.sleep_anywhere.sleep": "Alvás bárhol",
+  "key.sleep_anywhere.sleep": "Alvás a földön",
+  "message.sleep_anywhere.falling_asleep": "Lefekszel és megpróbálsz elaludni... (%s mp)",
+  "message.sleep_anywhere.asleep": "Alszol. Az éjszaka akkor telik el, ha mindenki alszik.",
+  "message.sleep_anywhere.cancelled": "Felkeltél.",
+  "message.sleep_anywhere.morning": "Jó reggelt!",
+  "message.sleep_anywhere.disabled": "A földön alvás ki van kapcsolva.",
+  "message.sleep_anywhere.daytime": "Csak éjszaka vagy viharban lehet aludni.",
+  "message.sleep_anywhere.wrong_dimension": "A földön alvás csak az Overworldben működik.",
+  "message.sleep_anywhere.not_on_ground": "Szilárd talajon kell állnod, nem levegőben vagy folyadékban.",
+  "message.sleep_anywhere.monsters": "Most nem alhatsz, szörnyek vannak a közelben.",
+  "message.sleep_anywhere.moved": "Megmozdultál, ezért felébredtél.",
+  "message.sleep_anywhere.damaged": "Sérülést szenvedtél, ezért felébredtél."
+}
