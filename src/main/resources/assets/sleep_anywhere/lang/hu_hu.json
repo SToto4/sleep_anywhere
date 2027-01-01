@@ -12,5 +12,7 @@
   "message.sleep_anywhere.not_allowed": "Itt most nem alhatsz.",
   "message.sleep_anywhere.monsters": "Most nem alhatsz, szörnyek vannak a közelben.",
   "message.sleep_anywhere.moved": "Megmozdultál, ezért felébredtél.",
-  "message.sleep_anywhere.damaged": "Sérülést szenvedtél, ezért felébredtél."
+  "message.sleep_anywhere.damaged": "Sérülést szenvedtél, ezért felébredtél.",
+  "message.sleep_anywhere.simulation_count_limit": "Túl sok gép van a közelben: az éjszaka csak a legközelebbi %1$s / %2$s lett szimulálva.",
+  "message.sleep_anywhere.simulation_time_limit": "Túl lassú a szimuláció: a gépek az éjszakából csak %1$s / %2$s tickig lettek szimulálva."
 }

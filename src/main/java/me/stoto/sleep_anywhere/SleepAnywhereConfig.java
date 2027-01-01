@@ -23,6 +23,10 @@ public final class SleepAnywhereConfig {
 	public double monsterRadius = 8.0;
 	public boolean advanceTimeTicks = true;
 	public int maxSimulatedTicksPerSleep = 12000;
+	/** Block entities farther than this (horizontally, in blocks) from every player are not simulated. */
+	public int simulationRadiusBlocks = 32;
+	/** At most this many block entities are simulated (the ones nearest to a player first). 0 = no limit. */
+	public int maxSimulatedBlockEntities = 200;
 
 	public static SleepAnywhereConfig get() {
 		return instance;
@@ -61,5 +65,7 @@ public final class SleepAnywhereConfig {
 		}
 		monsterRadius = Math.min(monsterRadius, 64.0);
 		maxSimulatedTicksPerSleep = Math.max(0, Math.min(maxSimulatedTicksPerSleep, 24000));
+		simulationRadiusBlocks = Math.max(1, Math.min(simulationRadiusBlocks, 256));
+		maxSimulatedBlockEntities = Math.max(0, maxSimulatedBlockEntities);
 	}
 }

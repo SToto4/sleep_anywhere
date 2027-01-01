@@ -12,5 +12,7 @@
   "message.sleep_anywhere.not_allowed": "You cannot sleep here right now.",
   "message.sleep_anywhere.monsters": "You cannot sleep now, there are monsters nearby.",
   "message.sleep_anywhere.moved": "You moved and woke up.",
-  "message.sleep_anywhere.damaged": "You were hurt and woke up."
+  "message.sleep_anywhere.damaged": "You were hurt and woke up.",
+  "message.sleep_anywhere.simulation_count_limit": "Too many machines nearby: only the nearest %1$s of %2$s were simulated overnight.",
+  "message.sleep_anywhere.simulation_time_limit": "Too slow: the machines were only simulated for %1$s of %2$s ticks overnight."
 }

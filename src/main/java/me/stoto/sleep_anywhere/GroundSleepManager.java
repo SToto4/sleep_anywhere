@@ -260,13 +260,31 @@ public final class GroundSleepManager {
 		var clock = defaultClock.get();
 		var clockManager = overworld.clockManager();
 
-		long dayTime = clockManager.getInstance(clock).totalTicks();		long ticksToMorning = 24000L - (dayTime % 24000L);
+		long dayTime = clockManager.getInstance(clock).totalTicks();
+		long ticksToMorning = 24000L - (dayTime % 24000L);
 
+		NightSimulator.Result simulation = NightSimulator.Result.NOTHING;
 		if (config.advanceTimeTicks) {
-			NightSimulator.simulate(server, overworld, (int) Math.min(ticksToMorning, config.maxSimulatedTicksPerSleep));
+			simulation = NightSimulator.simulate(server, overworld, (int) Math.min(ticksToMorning, config.maxSimulatedTicksPerSleep));
 		}
 
 		clockManager.addTicks(clock, (int) ticksToMorning);
+
+		if (simulation.limited()) {
+			notifySimulationLimited(overworld, simulation);
+		}
+	}
+
+	/** Tells the Overworld players (action bar) that the simulation of machines was cut short. */
+	private static void notifySimulationLimited(ServerLevel overworld, NightSimulator.Result result) {
+		Component message = result.timedOut()
+				? Component.translatable("message.sleep_anywhere.simulation_time_limit",
+						result.ticksDone(), result.ticksRequested())
+				: Component.translatable("message.sleep_anywhere.simulation_count_limit",
+						result.simulated(), result.found());
+		for (ServerPlayer player : overworld.players()) {
+			player.sendSystemMessage(message, true);
+		}
 	}
 
 	/**
